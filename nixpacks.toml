@@ -1,0 +1,14 @@
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[phases.install]
+cmds = [
+  "npm run install:all",
+  "cd server && npx prisma generate"
+]
+
+[phases.build]
+cmds = ["npm run build --prefix client"]
+
+[start]
+cmd = "cd server && npx prisma db push && node src/index.js"
